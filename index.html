@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCCIA Automation Hub | Automate Your MSME</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC; /* slate-50 */
+            color: #1E293B; /* text-dark */
+        }
+        .card-expand {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        }
+        .card.expanded .card-expand {
+            max-height: 1000px;
+        }
+        .nav-link.active {
+            color: #2E8B57; /* mccia-green */
+            font-weight: 600;
+        }
+        .filter-pill.active {
+            background-color: #0A2F5E !important; /* mccia-navy */
+            color: #FFFFFF !important;
+            border-color: #0A2F5E !important;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mccia-navy': '#0A2F5E',
+                        'mccia-green': '#2E8B57',
+                        'orange-zapier': '#FF4A00',
+                        'purple-make': '#7C3AED',
+                        'success-green': '#166534',
+                        'success-green-bg': '#DCFCE7',
+                        'warning-yellow': '#854D0E',
+                        'warning-yellow-bg': '#FEF9C3',
+                        'error-red': '#991B1B',
+                        'error-red-bg': '#FEE2E2',
+                        'slate-50': '#F8FAFC',
+                        'slate-100': '#F1F5F9',
+                        'slate-300': '#CBD5E1',
+                        'slate-600': '#475569',
+                        'text-dark': '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased">
+    <!-- App Container -->
+    <div id="app">
+        <!-- SECTION 1: NAVBAR -->
+        <header id="navbar" class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 transition-shadow duration-300">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0">
+                        <a href="#home" class="flex items-center space-x-2">
+                            <svg class="h-6 w-6 text-mccia-green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                            <span class="text-xl font-bold text-mccia-navy">MCCIA</span>
+                            <span class="text-xl font-medium text-mccia-green">Automation Hub</span>
+                        </a>
+                    </div>
+                    <!-- Desktop Nav -->
+                    <nav class="hidden md:flex items-center space-x-8">
+                        <a href="#home" class="nav-link text-slate-600 hover:text-mccia-green transition-colors">Home</a>
+                        <a href="#guides" class="nav-link text-slate-600 hover:text-mccia-green transition-colors">Guides</a>
+                        <a href="#register" class="nav-link text-slate-600 hover:text-mccia-green transition-colors">Register</a>
+                        <a href="#about" class="nav-link text-slate-600 hover:text-mccia-green transition-colors">About</a>
+                    </nav>
+                    <div class="hidden md:block">
+                         <a href="#register" class="bg-mccia-green text-white px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity">Get Started Free</a>
+                    </div>
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden">
+                        <button id="mobile-menu-button" class="text-slate-600 hover:text-mccia-green">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden">
+                <nav class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+                    <a href="#home" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-white hover:bg-mccia-green">Home</a>
+                    <a href="#guides" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-white hover:bg-mccia-green">Guides</a>
+                    <a href="#register" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-white hover:bg-mccia-green">Register</a>
+                    <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-white hover:bg-mccia-green">About</a>
+                    <a href="#register" class="mobile-nav-link block mt-4 w-full text-center bg-mccia-green text-white px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity">Get Started Free</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- SECTION 2: HERO -->
+            <section id="home" class="bg-white text-mccia-navy">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 text-center">
+                    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">Automate the Boring.</h1>
+                    <h2 class="mt-4 text-2xl md:text-3xl font-medium text-mccia-green">Focus on What Matters.</h2>
+                    <p class="mt-6 max-w-3xl mx-auto text-lg text-slate-600">Discover ready-to-use automation workflows for Indian MSMEs. No coding. No complexity. Just results.</p>
+                    <div class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4">
+                        <a href="#guides" class="w-full sm:w-auto bg-mccia-green text-white px-8 py-3 rounded-full text-lg font-semibold hover:opacity-90 transition-transform hover:scale-105">Browse Workflows →</a>
+                        <a href="#register" class="w-full sm:w-auto border-2 border-mccia-navy text-mccia-navy px-8 py-3 rounded-full text-lg font-semibold hover:bg-mccia-navy hover:text-white transition-colors">Register Free</a>
+                    </div>
+                    <div class="mt-12 flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-slate-500">
+                        <span>✓ Free to Start</span>
+                        <span>✓ Quick Setup</span>
+                        <span>✓ Built for Indian MSMEs</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: GUIDES -->
+            <section id="guides" class="py-16 md:py-24 bg-slate-50">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Filter Bar -->
+                    <div id="filter-bar" class="bg-white/80 backdrop-blur-lg p-4 rounded-lg shadow-sm mb-8 sticky top-[65px] z-40">
+                        <input id="search-input" type="text" placeholder="Search by problem, tool, or category..." class="w-full px-4 py-3 border border-slate-300 rounded-md mb-4 focus:ring-2 focus:ring-mccia-green focus:border-mccia-green">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <button data-category="All" class="filter-pill active category-pill text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">All</button>
+                            <button data-category="Lead Gen" class="filter-pill category-pill text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">Lead Gen</button>
+                            <button data-category="Email" class="filter-pill category-pill text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">Email</button>
+                            <button data-category="E-Commerce" class="filter-pill category-pill text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">E-Commerce</button>
+                            <button data-category="Social Media" class="filter-pill category-pill text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">Social Media</button>
+                            <button data-category="Project Mgmt" class="filter-pill category-pill text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">Project Mgmt</button>
+                            <button data-category="Finance" class="filter-pill category-pill text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">Finance</button>
+                            <button data-category="HR & Ops" class="filter-pill category-pill text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">HR & Ops</button>
+                            <button data-category="Support" class="filter-pill category-pill text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">Support</button>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <button data-filter="isFree" class="filter-pill quick-filter text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">Free Only</button>
+                            <button data-filter="difficulty" data-value="Beginner" class="filter-pill quick-filter text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">Beginner Friendly</button>
+                            <button data-filter="platform" data-value="Zapier" class="filter-pill quick-filter text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">Zapier</button>
+                            <button data-filter="platform" data-value="Make" class="filter-pill quick-filter text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">Make.com</button>
+                            <button data-filter="popular" class="filter-pill quick-filter text-sm font-medium px-4 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100">🔥 Most Popular</button>
+                        </div>
+                        <p id="results-count" class="text-sm text-slate-600 mt-4">Showing templates</p>
+                    </div>
+
+                    <!-- Guide Cards Grid -->
+                    <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Cards will be injected here by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: REGISTRATION -->
+            <section id="register" class="py-16 md:py-24 bg-white">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
+                    <div class="text-center">
+                        <h2 class="text-3xl font-bold tracking-tight text-mccia-navy">Get Your Free Automation Starter Pack</h2>
+                        <p class="mt-4 text-lg text-slate-600">Register for personalized automation recommendations based on your business needs.</p>
+                    </div>
+                    <form id="registration-form" class="mt-10 space-y-6">
+                        <!-- Form fields -->
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium text-slate-700">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-mccia-green focus:border-mccia-green">
+                            <p class="mt-1 text-sm text-red-600 hidden">Full Name is required.</p>
+                        </div>
+                        <div>
+                            <label for="businessName" class="block text-sm font-medium text-slate-700">Business Name</label>
+                            <input type="text" id="businessName" name="businessName" required class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-mccia-green focus:border-mccia-green">
+                             <p class="mt-1 text-sm text-red-600 hidden">Business Name is required.</p>
+                        </div>
+                        <div>
+                            <label for="whatsappNumber" class="block text-sm font-medium text-slate-700">WhatsApp Number</label>
+                            <input type="tel" id="whatsappNumber" name="whatsappNumber" required placeholder="91XXXXXXXXXX" class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-mccia-green focus:border-mccia-green">
+                             <p class="mt-1 text-sm text-red-600 hidden">Please enter a valid 10-digit number.</p>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-700">Email Address</label>
+                            <input type="email" id="email" name="email" required class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-mccia-green focus:border-mccia-green">
+                             <p class="mt-1 text-sm text-red-600 hidden">Please enter a valid email address.</p>
+                        </div>
+                        <div>
+                            <label for="industry" class="block text-sm font-medium text-slate-700">Industry</label>
+                            <select id="industry" name="industry" required class="mt-1 block w-full px-3 py-2 border border-slate-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-mccia-green focus:border-mccia-green">
+                                <option>Select Industry</option>
+                                <option>Retail & E-Commerce</option>
+                                <option>Manufacturing</option>
+                                <option>Services & Consulting</option>
+                                <option>Food & Restaurant</option>
+                                <option>Healthcare</option>
+                                <option>Education & Coaching</option>
+                                <option>Real Estate</option>
+                                <option>Trading & Distribution</option>
+                                <option>Other</option>
+                            </select>
+                             <p class="mt-1 text-sm text-red-600 hidden">Please select an industry.</p>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-medium text-slate-700">Team Size</span>
+                            <div class="mt-2 grid grid-cols-2 sm:grid-cols-5 gap-3">
+                                <label class="border rounded-md py-2 px-3 flex items-center justify-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="radio" name="teamSize" value="1" class="h-4 w-4 text-mccia-green border-slate-300 focus:ring-mccia-green mr-2">Just me</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center justify-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="radio" name="teamSize" value="2-5" class="h-4 w-4 text-mccia-green border-slate-300 focus:ring-mccia-green mr-2">2-5</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center justify-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="radio" name="teamSize" value="6-20" class="h-4 w-4 text-mccia-green border-slate-300 focus:ring-mccia-green mr-2">6-20</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center justify-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="radio" name="teamSize" value="21-50" class="h-4 w-4 text-mccia-green border-slate-300 focus:ring-mccia-green mr-2">21-50</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center justify-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="radio" name="teamSize" value="50+" class="h-4 w-4 text-mccia-green border-slate-300 focus:ring-mccia-green mr-2">50+</label>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-medium text-slate-700">Tools you use</span>
+                            <div class="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <label class="border rounded-md py-2 px-3 flex items-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="checkbox" name="toolsUsed" value="Google Workspace" class="h-4 w-4 text-mccia-green border-slate-300 rounded focus:ring-mccia-green mr-2">Google Workspace</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="checkbox" name="toolsUsed" value="WhatsApp Business" class="h-4 w-4 text-mccia-green border-slate-300 rounded focus:ring-mccia-green mr-2">WhatsApp Business</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="checkbox" name="toolsUsed" value="Shopify" class="h-4 w-4 text-mccia-green border-slate-300 rounded focus:ring-mccia-green mr-2">Shopify</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="checkbox" name="toolsUsed" value="WooCommerce" class="h-4 w-4 text-mccia-green border-slate-300 rounded focus:ring-mccia-green mr-2">WooCommerce</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="checkbox" name="toolsUsed" value="Zoho Suite" class="h-4 w-4 text-mccia-green border-slate-300 rounded focus:ring-mccia-green mr-2">Zoho Suite</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="checkbox" name="toolsUsed" value="HubSpot" class="h-4 w-4 text-mccia-green border-slate-300 rounded focus:ring-mccia-green mr-2">HubSpot</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="checkbox" name="toolsUsed" value="Facebook/Instagram Ads" class="h-4 w-4 text-mccia-green border-slate-300 rounded focus:ring-mccia-green mr-2">Facebook/Instagram Ads</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="checkbox" name="toolsUsed" value="Tally/Zoho Books" class="h-4 w-4 text-mccia-green border-slate-300 rounded focus:ring-mccia-green mr-2">Tally/Zoho Books</label>
+                                <label class="border rounded-md py-2 px-3 flex items-center text-sm font-medium hover:bg-slate-50 cursor-pointer"><input type="checkbox" name="toolsUsed" value="None yet" class="h-4 w-4 text-mccia-green border-slate-300 rounded focus:ring-mccia-green mr-2">None yet</label>
+                            </div>
+                        </div>
+                         <div>
+                            <label for="manualTask" class="block text-sm font-medium text-slate-700">Biggest manual task</label>
+                            <textarea id="manualTask" name="manualTask" rows="4" placeholder="What task do you do manually every day that feels like it could be automated?" class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-mccia-green focus:border-mccia-green"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-mccia-green text-white px-8 py-3 rounded-full text-lg font-semibold hover:opacity-90 transition-transform hover:scale-105">Get My Free Automation Plan →</button>
+                    </form>
+                    <div id="form-success-message" class="hidden mt-8 text-center p-4 bg-success-green-bg text-success-green rounded-md">
+                        🎉 You're in! Check WhatsApp for your top 3 automation recommendations.
+                    </div>
+                    <div class="mt-8 text-center text-slate-600">
+                        <p class="font-semibold">Recent Registrations: <span id="registration-counter" class="text-mccia-green font-bold">47</span></p>
+                        <div class="mt-6 flex flex-col sm:flex-row justify-center items-center gap-x-6 gap-y-2 text-sm">
+                            <span>🔒 Your data is never shared or sold</span>
+                            <span>⚡ Get recommendations within 24 hours</span>
+                            <span>🆓 Completely free — no credit card</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: ABOUT -->
+            <section id="about" class="py-16 md:py-24 bg-slate-50">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h2 class="text-3xl font-bold tracking-tight text-primary-dark">What is MCCIA?</h2>
+                            <p class="mt-4 text-lg text-slate-600">MCCIA — the MCCIA Applied AI Center for MSMEs — is Pune's dedicated initiative to help small and medium businesses adopt AI and automation without complexity, without jargon, and without breaking the bank.</p>
+                            <p class="mt-4 text-lg font-semibold text-primary-dark">Our Mission: Make automation accessible to every MSME in India.</p>
+                            <ul class="mt-6 space-y-4">
+                                <li class="flex items-start"><span class="text-2xl mr-3">🎯</span><span><span class="font-semibold">Practical, not theoretical</span><br>We provide ready-to-use templates, not abstract advice.</span></li>
+                                <li class="flex items-start"><span class="text-2xl mr-3">🇮🇳</span><span><span class="font-semibold">Built for Indian business context</span><br>Workflows designed for tools and challenges common to Indian MSMEs.</span></li>
+                                <li class="flex items-start"><span class="text-2xl mr-3">🆓</span><span><span class="font-semibold">Free to start, always</span><br>Our guides and starter packs are completely free of charge.</span></li>
+                            </ul>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6 text-center">
+                            <div class="bg-white p-6 rounded-lg shadow-sm"><p class="text-4xl font-bold text-mccia-green">Growing</p><p class="text-slate-600 mt-1">Workflow Library</p></div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm"><p class="text-4xl font-bold text-mccia-green">8</p><p class="text-slate-600 mt-1">Business Categories</p></div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm"><p class="text-4xl font-bold text-mccia-green">2</p><p class="text-slate-600 mt-1">Platforms Covered</p></div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm"><p class="text-4xl font-bold text-mccia-green">0</p><p class="text-slate-600 mt-1">Lines of Code Needed</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- SECTION 6: FOOTER -->
+        <footer class="bg-primary-dark text-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left space-y-6 md:space-y-0">
+                    <div class="flex items-center space-x-2">
+                         <svg class="h-6 w-6 text-mccia-green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                         <span class="text-xl font-bold text-white">MCCIA</span>
+                    </div>
+                    <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                        <a href="#home" class="text-slate-300 hover:text-white">Home</a>
+                        <a href="#guides" class="text-slate-300 hover:text-white">Guides</a>
+                        <a href="#register" class="text-slate-300 hover:text-white">Register</a>
+                        <a href="#about" class="text-slate-300 hover:text-white">About</a>
+                    </nav>
+                    <p class="text-slate-400">Built for MSMEs by MCCIA | Pune, India</p>
+                </div>
+                <div class="mt-8 pt-8 border-t border-slate-700 text-center text-sm text-slate-500">
+                    <p>&copy; 2025 MCCIA — MCCIA Applied AI Center for MSMEs</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- DATA --- //
+            const templates = [
+                {id:"t01",title:"Google Form → Google Sheets",category:"Lead Gen",categoryEmoji:"🟠",problem:"Manually copying form responses into spreadsheets wastes hours every week",trigger:"New Google Form submission",action:"Automatically add a new row to Google Sheets with all form data",tools:["Google Forms","Google Sheets"],platform:"Both",isFree:true,freeNote:"Free on both Zapier & Make",timeSaved:"2-3 hrs/week",difficulty:"Beginner",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Open Zapier.com and click 'Create Zap'","Set trigger: Google Forms → New Form Response","Set action: Google Sheets → Create Spreadsheet Row","Map each form field to the correct sheet column","Click Test and then Publish your Zap"],proTip:"Create one master sheet with a tab per form type — all leads, orders, and enquiries in one place that the whole team can see."},
+                {id:"t02",title:"Facebook Lead Ads → Sheet + Email Alert",category:"Lead Gen",categoryEmoji:"🟠",problem:"Facebook ad leads sit unseen in Ads Manager for hours — sales team never notified",trigger:"New lead submits Facebook Lead Ad form",action:"Add lead to Google Sheet + instantly notify sales team via email",tools:["Facebook Lead Ads","Google Sheets","Gmail"],platform:"Both",isFree:false,freeNote:"Free on Make / Zapier needs paid for multi-step",timeSaved:"3-4 hrs/week",difficulty:"Beginner",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Go to Make.com and create a new scenario","Add module: Facebook Lead Ads → Watch New Leads","Add module: Google Sheets → Add a Row (map name, phone, email)","Add module: Gmail → Send Email to sales team with lead details","Schedule scenario to run every 15 minutes and activate"],proTip:"Add a WhatsApp notification as a 4th step using AiSensy — Indian sales teams respond 3x faster on WhatsApp than email."},
+                {id:"t03",title:"New Lead → CRM + Welcome Email",category:"Lead Gen",categoryEmoji:"🟠",problem:"New enquiries enter CRM late and personalised follow-ups are always forgotten",trigger:"Form submission or new email enquiry received",action:"Create CRM contact automatically + send personalised welcome email",tools:["Typeform","HubSpot","Gmail"],platform:"Both",isFree:false,freeNote:"Make free / Zapier needs Starter plan",timeSaved:"4-5 hrs/week",difficulty:"Intermediate",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Set trigger: Typeform New Entry (or Google Form)","Action 1: HubSpot → Create Contact with name, email, phone, source","Action 2: Gmail → Send Email using lead's email address from form","Write welcome email template: 'Hi [First Name], thanks for reaching out...'","Test with a real form submission to verify CRM entry + email delivery"],proTip:"Use HubSpot's free CRM — it's world-class, free forever, and connects natively to both Zapier and Make with zero setup friction."},
+                {id:"t04",title:"Instagram Lead Ads → CRM + Slack",category:"Lead Gen",categoryEmoji:"🟠",problem:"Instagram ad leads are completely missed and sales team isn't notified in time",trigger:"New Instagram Lead Ad form submitted",action:"Create lead in CRM + send instant Slack notification to sales team",tools:["Instagram Lead Ads","Zoho CRM","Slack"],platform:"Both",isFree:false,freeNote:"Needs paid on both platforms",timeSaved:"3 hrs/week",difficulty:"Intermediate",popular:false,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Connect Instagram Business account to Make.com","Trigger: Instagram Lead Ads → New Lead","Action 1: Zoho CRM → Create Lead with all form fields","Action 2: Slack → Send Message to #sales channel with lead name, phone, and which ad they responded to","Activate and test with Instagram's built-in lead test tool"],proTip:"Include the ad name in the Slack message — sales team immediately knows the lead's context and intent without asking."},
+                {id:"t05",title:"Typeform → AI-Written Follow-Up Email",category:"Lead Gen",categoryEmoji:"🟠",problem:"Writing individual personalised follow-up emails for every enquiry takes too long",trigger:"New Typeform survey or enquiry form submitted",action:"ChatGPT writes a personalised reply → automatically sent via Gmail",tools:["Typeform","ChatGPT","Gmail"],platform:"Both",isFree:false,freeNote:"Needs OpenAI API key (~₹0.10 per email)",timeSaved:"5-6 hrs/week",difficulty:"Advanced",popular:false,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Trigger: Typeform New Entry","Action 1: ChatGPT → Send prompt with form answers: 'Write a warm, professional follow-up email for a [industry] business that enquired about [their need]. Sign off as [Your Name].'","Action 2: Gmail → Send Email using the AI-generated text","Action 3 (optional): Save draft instead of auto-send for human review first","Test with 3-4 different form submissions to check quality"],proTip:"Start by saving as Gmail Draft instead of auto-sending — review 10 drafts, and once you're happy with AI quality, switch to auto-send."},
+                {id:"t06",title:"Gmail Attachment → Google Drive Auto-Save",category:"Email",categoryEmoji:"📧",problem:"Important email attachments get lost in inbox and manual saving to Drive is tedious",trigger:"New email with any attachment arrives in Gmail",action:"Automatically save every attachment to the correct Google Drive folder",tools:["Gmail","Google Drive"],platform:"Both",isFree:true,freeNote:"Free on both platforms",timeSaved:"1-2 hrs/week",difficulty:"Beginner",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Trigger: Gmail → New Attachment","Action: Google Drive → Upload File","Map the attachment file from Gmail to the Drive upload field","Set destination folder (e.g. 'Received Documents 2025')","Optional: Add filter to only save from specific senders or with specific subject keywords"],proTip:"Create subfolders by sender domain — invoices from vendors auto-sort into their folder, client files into theirs, zero manual filing."},
+                {id:"t07",title:"Starred Gmail → Task in Todoist",category:"Email",categoryEmoji:"📧",problem:"Actionable emails get buried in inbox and important tasks are completely forgotten",trigger:"Email starred or labelled in Gmail",action:"Automatically create a task in Todoist, Notion, or Trello",tools:["Gmail","Todoist"],platform:"Both",isFree:true,freeNote:"Free on both platforms",timeSaved:"2 hrs/week",difficulty:"Beginner",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Trigger: Gmail → New Starred Email","Action: Todoist → Create Task","Map email subject as the task name","Map email body snippet as task notes/description","Set default due date as tomorrow so nothing gets ignored"],proTip:"Tell your whole team one rule: 'Star any email that needs action.' One habit change turns your inbox into a self-updating task manager."},
+                {id:"t08",title:"Contact Form → Instant Acknowledgement Email",category:"Email",categoryEmoji:"📧",problem:"Website enquiries sit unacknowledged for hours — clients lose trust and go elsewhere",trigger:"Website contact form submitted",action:"Send a branded acknowledgement email to the enquirer within seconds",tools:["Typeform","Gmail"],platform:"Both",isFree:true,freeNote:"Free on both platforms",timeSaved:"1-2 hrs/week",difficulty:"Beginner",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Trigger: Typeform (or WPForms/Gravity Forms) → New Entry","Action: Gmail → Send Email","To field: map the form's email field exactly","Subject: 'We received your enquiry — [Your Business Name]'","Body: warm message saying team will respond within X hours + include a calendar booking link"],proTip:"Include a Calendly link in the acknowledgement email — 30% of serious enquiries book a call immediately without waiting for your manual response."},
+                {id:"t09",title:"Daily Summary Digest Email",category:"Email",categoryEmoji:"📧",problem:"Team gets bombarded with individual alert emails and loses track of the big picture",trigger:"Scheduled daily trigger at 6pm",action:"Compile all day's orders, leads, and completed tasks into one summary email",tools:["Zapier Digest","Gmail"],platform:"Zapier",isFree:true,freeNote:"Free on Zapier, use Aggregator on Make",timeSaved:"1 hr/week",difficulty:"Intermediate",popular:false,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["In Zapier: Add the Digest app as an action in multiple Zaps (new orders, new leads etc.)","Each Zap feeds its data into the shared Digest throughout the day","Create one final Zap: Digest Release (scheduled 6pm) → Gmail Send","Write digest email template with the compiled list of day's activities","In Make: use Aggregator module to collect events then schedule send at 6pm"],proTip:"Add a 5th step sending the same digest to a WhatsApp group — business owners in India read WhatsApp far more reliably than evening emails."},
+                {id:"t10",title:"Shopify Order → WhatsApp + Sheet Log",category:"E-Commerce",categoryEmoji:"🛒",problem:"Order notifications are missed and tracking in spreadsheets happens manually hours later",trigger:"New order placed on Shopify store",action:"Send WhatsApp confirmation to customer + log order in Google Sheet instantly",tools:["Shopify","AiSensy","Google Sheets"],platform:"Both",isFree:false,freeNote:"WhatsApp Business API has per-message cost (~₹0.30)",timeSaved:"4-5 hrs/week",difficulty:"Intermediate",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Trigger: Shopify → New Order","Action 1: Google Sheets → Add Row (Order ID, Customer Name, Product, Amount, Date, Status: New)","Action 2: AiSensy (or Twilio) → Send WhatsApp Message to customer phone","WhatsApp message: 'Hi [Name]! Your order #[OrderID] is confirmed. We'll update you when it ships. 🎉'","Test with a ₹1 test order on your Shopify store"],proTip:"Use AiSensy instead of Twilio for Indian businesses — cheaper rates, easier WhatsApp Business API approval, and Hindi message support."},
+                {id:"t11",title:"WooCommerce → Live Order Tracker Sheet",category:"E-Commerce",categoryEmoji:"🛒",problem:"Owner has to manually log into WooCommerce to check orders — no live visibility",trigger:"New order placed on WooCommerce store",action:"Add complete order details as a new row in Google Sheets in real time",tools:["WooCommerce","Google Sheets"],platform:"Both",isFree:true,freeNote:"Free on both platforms",timeSaved:"3-4 hrs/week",difficulty:"Beginner",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Trigger: WooCommerce → New Order","Action: Google Sheets → Create Row","Map fields: Order ID, Customer Name, Email, Phone, Product Name, Amount, Date","Add a manual Status column defaulting to 'New'","Share the live sheet with your operations or packing team"],proTip:"Add conditional formatting — orders above ₹5,000 highlight in green, COD orders highlight in yellow. High-value orders stand out at a glance."},
+                {id:"t12",title:"Abandoned Cart → Recovery Email Sequence",category:"E-Commerce",categoryEmoji:"🛒",problem:"Customers abandon cart and there is zero follow-up — revenue lost permanently",trigger:"Cart abandoned on Shopify — no purchase after 1 hour",action:"Send 3-email timed recovery sequence with a final discount offer",tools:["Shopify","Brevo"],platform:"Both",isFree:false,freeNote:"Make free / Zapier needs paid for delay steps",timeSaved:"High revenue recovery",difficulty:"Intermediate",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Trigger: Shopify → New Abandoned Checkout","Action 1: Brevo → Send Email immediately: 'You left something behind! 👀'","Wait step: 23 hours","Action 2: Brevo → Send reminder with product image and name","Wait step: 24 hours → Action 3: Send final email with 10% discount code expiring in 24hrs"],proTip:"The 3rd email with a time-limited 10% discount recovers 20-30% of abandoned carts on average. Even setting up just this one email pays for itself immediately."},
+                {id:"t13",title:"Stripe Payment → Invoice + Thank You Email",category:"E-Commerce",categoryEmoji:"🛒",problem:"Manually generating and sending invoices after every Stripe payment is slow and error-prone",trigger:"Successful payment received via Stripe",action:"Auto-generate GST invoice + send branded thank you email to customer",tools:["Stripe","Zoho Books","Gmail"],platform:"Both",isFree:false,freeNote:"Make free / Zapier needs paid",timeSaved:"3 hrs/week",difficulty:"Intermediate",popular:false,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Trigger: Stripe → New Successful Payment","Action 1: Zoho Books → Create Invoice using customer name and payment amount","Action 2: Zoho Books → Send Invoice via email automatically","Action 3: Gmail → Send Thank You email: 'Payment received! Your invoice is attached.'","Action 4: Google Drive → Save invoice PDF copy in 'Invoices 2025' folder"],proTip:"Use Zoho Books for Indian businesses — it generates GST-compliant invoices automatically and integrates natively without extra configuration."},
+                {id:"t14",title:"Blog Post → Auto-Post on All Social Media",category:"Social Media",categoryEmoji:"📱",problem:"Manually sharing every new blog post across LinkedIn, Twitter, and Facebook is repetitive",trigger:"New article published on blog (via RSS feed or WordPress)",action:"Automatically share to LinkedIn, Twitter/X, and Facebook Page simultaneously",tools:["RSS Feed","LinkedIn","Twitter"],platform:"Both",isFree:true,freeNote:"Free on both platforms",timeSaved:"2-3 hrs/week",difficulty:"Beginner",popular:false,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Get your blog RSS feed URL (usually: yourdomain.com/feed)","Trigger: RSS → New Item in Feed","Action 1: LinkedIn → Create Share with article title + link + short description","Action 2: Twitter/X → Create Tweet with title + link + 2-3 relevant hashtags","Action 3: Facebook Pages → Create Post","Test by publishing a draft blog post"],proTip:"Customize each platform's message slightly — LinkedIn gets the professional angle, Twitter gets short + punchy with hashtags, Facebook gets a question to drive comments."},
+                {id:"t15",title:"Content Calendar → Auto Social Posting",category:"Social Media",categoryEmoji:"📱",problem:"Content is planned in a spreadsheet but someone has to manually post it every single day",trigger:"Post scheduled date is reached in Airtable content calendar",action:"Auto-publish to Instagram, Facebook, and LinkedIn on the scheduled date",tools:["Airtable","Buffer"],platform:"Both",isFree:false,freeNote:"Make free / Zapier needs paid",timeSaved:"4-5 hrs/week",difficulty:"Intermediate",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Set up Airtable base with columns: Caption, Platform, Image URL, Scheduled Date, Status","Trigger: Airtable → Record Matches Condition (Status = Ready AND Date = Today)","Action 1: Buffer → Add to Queue for the correct social channel","Action 2: Airtable → Update Record — change Status to 'Posted'","Run scenario on daily schedule every morning at 8am"],proTip:"Batch-create an entire month of content in Airtable one Sunday afternoon — the automation handles daily posting for 30 days without you touching it again."},
+                {id:"t16",title:"New YouTube Video → Email List + Social Notify",category:"Social Media",categoryEmoji:"📱",problem:"New YouTube videos go completely unannounced to email subscribers and social followers",trigger:"New video published on your YouTube channel",action:"Send email to subscriber list + auto-post on Twitter and LinkedIn",tools:["YouTube","Brevo","Twitter"],platform:"Both",isFree:true,freeNote:"Free on both platforms",timeSaved:"1-2 hrs/week",difficulty:"Intermediate",popular:false,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Trigger: YouTube → New Video in Channel","Action 1: Brevo → Send Campaign Email with video title, thumbnail image, and YouTube link","Action 2: Twitter/X → Tweet video title + YouTube link + relevant hashtags","Action 3: LinkedIn → Post with video description and link","Use the video's title and description fields dynamically in all posts"],proTip:"Embed the YouTube thumbnail as a clickable image in the email — emails with a video thumbnail get 20-30% higher click rates than plain text links."},
+                {id:"t17",title:"Email → Trello Task Card",category:"Project Mgmt",categoryEmoji:"📋",problem:"Actionable emails never become proper tasks — important things fall through the cracks",trigger:"Email received with a specific Gmail label applied",action:"Automatically create a task card in Trello or Notion with full email details",tools:["Gmail","Trello"],platform:"Both",isFree:true,freeNote:"Free on both platforms",timeSaved:"2-3 hrs/week",difficulty:"Beginner",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Create a Gmail label called 'Action Needed'","Trigger: Gmail → New Email with Label 'Action Needed'","Action: Trello → Create Card in your 'To Do' list","Map email subject as card name, email body as card description","Set default due date as 2 days from today"],proTip:"Train your team on one rule: apply 'Action Needed' label to any email requiring action. Your Trello board self-populates from Gmail with zero extra effort."},
+                {id:"t18",title:"Google Calendar → Auto Zoom Meeting",category:"Project Mgmt",categoryEmoji:"📋",problem:"Manually creating Zoom meeting links for every calendar event wastes time and causes confusion",trigger:"New event added to Google Calendar with guest attendees",action:"Auto-create Zoom meeting and add the link directly to the calendar invite",tools:["Google Calendar","Zoom"],platform:"Both",isFree:true,freeNote:"Free on both platforms",timeSaved:"1-2 hrs/week",difficulty:"Beginner",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Trigger: Google Calendar → New Event Created","Add filter: only proceed if event has at least 1 guest","Action 1: Zoom → Create Meeting with same title and start time as calendar event","Action 2: Google Calendar → Update Event — paste Zoom join link into event description","Test by creating a calendar event and verifying Zoom link appears automatically"],proTip:"Add a 3rd step that emails all attendees the Zoom link directly — some people miss description updates in calendar invites and consistently join late."},
+                {id:"t19",title:"Completed Task → Progress Log Sheet",category:"Project Mgmt",categoryEmoji:"📋",problem:"No record of completed work — impossible to report weekly progress or review team output",trigger:"Task marked as complete in Todoist or Asana",action:"Automatically add completed task to a Google Sheet progress log with date and assignee",tools:["Todoist","Google Sheets"],platform:"Both",isFree:true,freeNote:"Free on both platforms",timeSaved:"1 hr/week",difficulty:"Beginner",popular:false,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Trigger: Todoist → Task Completed (or Asana Task Completed)","Action: Google Sheets → Create Row","Map: Task Name, Project Name, Assignee, Completion Date, Priority","Add a Week Number column for easy weekly reporting","Review this sheet every Monday in your team standup"],proTip:"Add a COUNTIF formula to count tasks completed per person per week — you get automatic team productivity data without any reporting effort."},
+                {id:"t20",title:"Invoice Due → Automated Payment Reminder",category:"Finance",categoryEmoji:"💰",problem:"Payment reminders are sent late or completely forgotten — cash flow suffers",trigger:"Invoice due date is 3 days away (checked via Google Sheets daily)",action:"Automatically send a professional payment reminder email to the client",tools:["Google Sheets","Gmail"],platform:"Both",isFree:false,freeNote:"Make free / Zapier needs paid for scheduled triggers",timeSaved:"2-3 hrs/week",difficulty:"Intermediate",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Maintain invoice tracker in Google Sheets: Client Name, Email, Amount, Due Date, Reminder Sent columns","In Make: Create scenario with Schedule trigger (every day at 9am)","Action 1: Google Sheets → Search Rows where Due Date = TODAY()+3 and Reminder Sent = No","Action 2: Gmail → Send professional reminder email using client name and amount from row","Action 3: Google Sheets → Update row — set Reminder Sent = Yes"],proTip:"Send 3 reminders: 7 days before, 1 day before, and on the due date itself. The 7-day reminder alone recovers 40% of late payments before they even become a problem."},
+                {id:"t21",title:"Receipt Email → AI Expense Logger",category:"Finance",categoryEmoji:"💰",problem:"Expense receipts pile up in inbox and manual entry into spreadsheets takes forever",trigger:"Email with receipt or invoice attachment arrives in Gmail",action:"AI extracts the vendor name and amount — automatically logged in expense Google Sheet",tools:["Gmail","ChatGPT","Google Sheets"],platform:"Both",isFree:false,freeNote:"Needs OpenAI API (~₹0.10 per receipt)",timeSaved:"3-4 hrs/week",difficulty:"Advanced",popular:false,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Create a Gmail label called 'Receipt' — apply to all vendor/expense emails","Trigger: Gmail → New Email with Label 'Receipt'","Action 1: ChatGPT → Prompt: 'Extract vendor name, total amount, date, and expense category from this email: [email body]. Return as JSON.'","Action 2: Parse ChatGPT JSON response for vendor, amount, date, category fields","Action 3: Google Sheets → Add Row with extracted values + mark email as processed"],proTip:"Ask ChatGPT to categorize the expense in the same prompt (Travel, Office, Marketing etc.) — you get fully categorized expense reports with zero manual work."},
+                {id:"t22",title:"Leave Request Form → Manager Alert + Tracker",category:"HR & Ops",categoryEmoji:"👥",problem:"Leave requests come via WhatsApp or verbally — nothing tracked, conflicts happen constantly",trigger:"Employee submits Google Form leave request",action:"Email manager for approval + automatically update leave tracker spreadsheet",tools:["Google Forms","Gmail","Google Sheets"],platform:"Both",isFree:true,freeNote:"Free on both platforms",timeSaved:"2-3 hrs/week",difficulty:"Beginner",popular:true,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Create Google Form: Employee Name, Department, Leave Type, Start Date, End Date, Reason","Trigger: Google Forms → New Response","Action 1: Gmail → Send email to manager: 'Leave request from [Name] for [Dates] — [Reason]'","Action 2: Google Sheets → Add Row to leave tracker with Status = 'Pending'","Manager manually updates Status to Approved/Rejected (or build a 2nd form for that)"],proTip:"Build a simple second Google Form for managers to approve/reject — the response updates the same sheet row. Full leave management with zero HR software cost."},
+                {id:"t23",title:"New Hire Form → Welcome Email + Onboarding Tasks",category:"HR & Ops",categoryEmoji:"👥",problem:"Employee onboarding is chaotic and critical steps get missed every single time",trigger:"HR submits new employee onboarding Google Form",action:"Send welcome email to new hire + create full onboarding checklist in Trello automatically",tools:["Google Forms","Gmail","Trello"],platform:"Both",isFree:false,freeNote:"Make free / Zapier needs paid for 3 actions",timeSaved:"3-4 hrs/week",difficulty:"Intermediate",popular:false,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Create Google Form: Employee Name, Role, Start Date, Manager Name, Personal Email, Work Email","Trigger: Google Forms → New Response","Action 1: Gmail → Send welcome email to personal email with start date, office address, and what to bring","Action 2: Trello → Create Card in 'Onboarding' board with employee name and start date","Action 3: Trello → Add Checklist to card with 15 standard onboarding tasks"],proTip:"Pre-build a Trello card template with your 15 standard onboarding tasks — the automation copies it for every new hire so nothing is ever missed again."},
+                {id:"t24",title:"Support Email → Helpdesk Ticket + Slack Alert",category:"Support",categoryEmoji:"🎧",problem:"Customer support emails handled informally from personal inbox — nothing tracked or assigned",trigger:"New email arrives in dedicated support Gmail inbox",action:"Create helpdesk ticket in Freshdesk + send instant Slack alert to support team",tools:["Gmail","Freshdesk","Slack"],platform:"Both",isFree:false,freeNote:"Make free / Zapier free for 1 step only",timeSaved:"3-4 hrs/week",difficulty:"Intermediate",popular:false,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Set up support@yourdomain.com in Gmail and connect to Make/Zapier","Trigger: Gmail → New Email in support inbox","Action 1: Freshdesk → Create Ticket with subject, body, and customer email","Action 2: Slack → Send Message to #support channel: 'New ticket from [customer] re: [subject]'","Add filter to exclude automated/newsletter emails by checking for unsubscribe links in body"],proTip:"Use Freshdesk's free plan — it gives you full ticketing, SLA tracking, and team assignment at zero cost. Far better than managing support from a shared Gmail inbox."},
+                {id:"t25",title:"Google Review → Team Alert + Review Log",category:"Support",categoryEmoji:"🎧",problem:"New Google reviews go completely unnoticed and the team can never respond quickly",trigger:"New review posted on Google Business Profile",action:"Send instant WhatsApp/Slack alert to team + log review details in Google Sheet",tools:["Google My Business","Slack","Google Sheets"],platform:"Both",isFree:true,freeNote:"Free on both platforms",timeSaved:"1-2 hrs/week",difficulty:"Beginner",popular:false,zapierLink:"https://zapier.com/apps",makeLink:"https://make.com/en/templates",steps:["Connect Google My Business to Make or Zapier","Trigger: Google My Business → New Review","Action 1: Slack → Send Message with reviewer name, star rating, and review text","Action 2: Google Sheets → Add Row logging date, rating, reviewer, and full review text","Add a Router/Filter: if rating is 3 stars or below → send urgent alert to manager directly"],proTip:"Add a 3rd action: if rating is 4 or 5 stars → auto-post the review quote to your Instagram Stories. Free social proof posted automatically every time you get a good review."}
+            ];
+
+            // --- STATE --- //
+            let currentFilters = {
+                category: 'All',
+                search: '',
+                quick: {}
+            };
+            let expandedCardId = null;
+
+            // --- SELECTORS --- //
+            const guidesGrid = document.getElementById('guides-grid');
+            const resultsCount = document.getElementById('results-count');
+            const searchInput = document.getElementById('search-input');
+            const categoryPills = document.querySelectorAll('.category-pill');
+            const quickFilterPills = document.querySelectorAll('.quick-filter');
+            const registrationForm = document.getElementById('registration-form');
+            const registrationCounter = document.getElementById('registration-counter');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navbar = document.getElementById('navbar');
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            // --- RENDER FUNCTIONS --- //
+            const getBadgeClass = (category) => {
+                return 'bg-slate-100 text-slate-800';
+            };
+
+            const getDifficultyClass = (difficulty) => {
+                const classes = {
+                    'Beginner': 'bg-green-100 text-green-800',
+                    'Intermediate': 'bg-yellow-100 text-yellow-800',
+                    'Advanced': 'bg-red-100 text-red-800',
+                };
+                return classes[difficulty] || 'bg-slate-100 text-slate-800';
+            };
+
+            const createCard = (template) => {
+                const card = document.createElement('div');
+                card.className = 'card bg-white rounded-lg shadow-sm border border-transparent hover:shadow-md hover:border-mccia-green/50 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer';
+                card.dataset.id = template.id;
+
+                const isExpanded = template.id === expandedCardId;
+                if(isExpanded) card.classList.add('expanded');
+
+                const platformButtons = `
+                    ${(template.platform === 'Zapier' || template.platform === 'Both') ? `<a href="${template.zapierLink}" target="_blank" class="bg-orange-zapier text-white px-3 py-1.5 rounded-md text-sm font-semibold hover:opacity-90">▶ Open in Zapier</a>` : ''}
+                    ${(template.platform === 'Make' || template.platform === 'Both') ? `<a href="${template.makeLink}" target="_blank" class="bg-purple-make text-white px-3 py-1.5 rounded-md text-sm font-semibold hover:opacity-90">▶ Open in Make</a>` : ''}
+                `;
+
+                card.innerHTML = `
+                    <div class="p-5">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="${getBadgeClass(template.category)} text-xs font-semibold px-2.5 py-0.5 rounded-full">${template.category}</span>
+                            <span class="${getDifficultyClass(template.difficulty)} text-xs font-semibold px-2.5 py-0.5 rounded-full">${template.difficulty}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-primary-dark mt-4">${template.title}</h3>
+                        <p class="text-sm text-slate-600 mt-1 h-10">${template.problem}</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            ${template.tools.map(tool => `<span class="bg-slate-100 text-slate-700 text-xs font-medium px-2 py-1 rounded-full">${tool}</span>`).join('')}
+                        </div>
+                        <div class="mt-4 flex justify-between items-center text-sm text-slate-600 border-t pt-4">
+                            <span>⏱ ${template.timeSaved}</span>
+                            <span class="${template.isFree ? 'text-green-600' : 'text-yellow-600'} font-semibold">${template.isFree ? '✅ Free' : '💰 Paid/API'}</span>
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-200 p-4 flex justify-between items-center bg-slate-50 rounded-b-lg">
+                         <div class="flex items-center gap-2">
+                            ${(template.platform === 'Zapier' || template.platform === 'Both') ? `<img src="https://cdn.worldvectorlogo.com/logos/zapier.svg" alt="Zapier" class="h-5">` : ''}
+                            ${(template.platform === 'Make' || template.platform === 'Both') ? `<img src="https://cdn.worldvectorlogo.com/logos/make-com.svg" alt="Make.com" class="h-5">` : ''}
+                        </div>
+                        <button class="toggle-guide-btn font-semibold text-mccia-green hover:opacity-80">See Guide ↓</button>
+                    </div>
+                    <div class="card-expand bg-slate-50 border-t-2 border-mccia-green">
+                         <div class="px-5">
+                            <h4 class="font-bold text-center text-mccia-navy tracking-wider mb-4">HOW TO SET IT UP</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-slate-700">
+                                ${template.steps.map(step => `<li>${step}</li>`).join('')}
+                            </ol>
+                            <div class="mt-4 p-3 bg-yellow-100/50 rounded-md text-sm">
+                                <p><span class="font-bold">💡 Pro Tip:</span> ${template.proTip}</p>
+                            </div>
+                            <div class="mt-5 flex flex-wrap gap-4 justify-center">
+                                ${platformButtons}
+                            </div>
+                            <button class="close-guide-btn w-full mt-5 text-center font-semibold text-slate-600 hover:text-primary-dark">↑ Close Guide</button>
+                        </div>
+                    </div>
+                `;
+                return card;
+            };
+
+            const renderCards = () => {
+                guidesGrid.innerHTML = '';
+                const filteredTemplates = filterTemplates();
+                filteredTemplates.forEach(template => {
+                    guidesGrid.appendChild(createCard(template));
+                });
+                resultsCount.textContent = `Showing ${filteredTemplates.length} templates`;
+            };
+
+            // --- FILTER LOGIC --- //
+            const filterTemplates = () => {
+                return templates.filter(template => {
+                    const categoryMatch = currentFilters.category === 'All' || template.category === currentFilters.category;
+                    const searchMatch = 
+                        template.title.toLowerCase().includes(currentFilters.search) ||
+                        template.problem.toLowerCase().includes(currentFilters.search) ||
+                        template.tools.join(' ').toLowerCase().includes(currentFilters.search) ||
+                        template.category.toLowerCase().includes(currentFilters.search);
+                    
+                    const quickFiltersMatch = Object.entries(currentFilters.quick).every(([key, value]) => {
+                        if (key === 'platform') {
+                             return template.platform === value || template.platform === 'Both';
+                        }
+                        return template[key] === value;
+                    });
+
+                    return categoryMatch && searchMatch && quickFiltersMatch;
+                });
+            };
+
+            // --- EVENT HANDLERS --- //
+            const handleFilterChange = () => {
+                expandedCardId = null; // Collapse any open card on filter change
+                renderCards();
+            };
+
+            searchInput.addEventListener('input', (e) => {
+                currentFilters.search = e.target.value.toLowerCase();
+                handleFilterChange();
+            });
+
+            categoryPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    categoryPills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    currentFilters.category = pill.dataset.category;
+                    handleFilterChange();
+                });
+            });
+
+            quickFilterPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    pill.classList.toggle('active');
+                    const filter = pill.dataset.filter;
+                    if (pill.classList.contains('active')) {
+                        if(filter === 'isFree' || filter === 'popular'){
+                             currentFilters.quick[filter] = true;
+                        } else {
+                             currentFilters.quick[filter] = pill.dataset.value;
+                        }
+                    } else {
+                        delete currentFilters.quick[filter];
+                    }
+                    handleFilterChange();
+                });
+            });
+
+            guidesGrid.addEventListener('click', (e) => {
+                const card = e.target.closest('.card');
+                if (!card) return;
+
+                const isToggleButton = e.target.classList.contains('toggle-guide-btn');
+                const isCloseButton = e.target.classList.contains('close-guide-btn');
+
+                if (isToggleButton || isCloseButton || e.target.closest('.p-5')) {
+                    if (expandedCardId === card.dataset.id && (isToggleButton || isCloseButton)) {
+                        // Clicked to close the already open card
+                        expandedCardId = null;
+                    } else {
+                        // Clicked to open a new card (or a different part of an open card)
+                        expandedCardId = card.dataset.id;
+                    }
+                    renderCards(); // Re-render to reflect expanded/collapsed state
+                    if (expandedCardId) {
+                        document.querySelector(`.card[data-id='${expandedCardId}']`).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                }
+            });
+
+            // --- NAVBAR & SCROLL --- //
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    navbar.classList.add('shadow-md');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href').substring(1) === entry.target.id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-50% 0px -50% 0px' });
+
+            sections.forEach(section => observer.observe(section));
+
+            // --- FORM LOGIC --- //
+            registrationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateForm()) return;
+
+                const formData = new FormData(registrationForm);
+                const data = Object.fromEntries(formData.entries());
+                data.toolsUsed = formData.getAll('toolsUsed');
+                console.log('Form Submitted:', data);
+
+                registrationForm.classList.add('hidden');
+                document.getElementById('form-success-message').classList.remove('hidden');
+                
+                let currentCount = parseInt(registrationCounter.textContent);
+                registrationCounter.textContent = currentCount + 1;
+            });
+
+            const validateForm = () => {
+                let isValid = true;
+                const fields = [
+                    { id: 'fullName', validation: (val) => val.trim() !== '', msg: 'Full Name is required.' },
+                    { id: 'businessName', validation: (val) => val.trim() !== '', msg: 'Business Name is required.' },
+                    { id: 'whatsappNumber', validation: (val) => /^\d{10}$/.test(val.replace(/\s/g, '')), msg: 'Please enter a valid 10-digit number.' },
+                    { id: 'email', validation: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), msg: 'Please enter a valid email address.' },
+                    { id: 'industry', validation: (val) => val !== 'Select Industry', msg: 'Please select an industry.' },
+                ];
+
+                fields.forEach(field => {
+                    const input = document.getElementById(field.id);
+                    const errorP = input.nextElementSibling;
+                    if (!field.validation(input.value)) {
+                        isValid = false;
+                        input.classList.add('border-red-500');
+                        errorP.textContent = field.msg;
+                        errorP.classList.remove('hidden');
+                    } else {
+                        input.classList.remove('border-red-500');
+                        errorP.classList.add('hidden');
+                    }
+                });
+                return isValid;
+            };
+
+            // --- INITIAL RENDER --- //
+            renderCards();
+        });
+    </script>
+</body>
+</html>
